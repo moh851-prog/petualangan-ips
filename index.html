@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c35">
+<title>Petualangan IPS | SMP Darul Ulum Sumber Kuning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon">✦</div><div><b>PETUALANGAN IPS</b><small>SMP DARUL ULUM SUMBER KUNING</small></div></div>
+  <div class="top-tag">MEDIA PEMBELAJARAN DIGITAL</div>
+</header>
+<main id="app">
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="hero-copy"><span class="eyebrow">BELAJAR • BERMAIN • BERPRESTASI</span>
+      <h1>Jelajahi dunia<br><em>Ilmu Pengetahuan Sosial.</em></h1>
+      <p>Asah pengetahuanmu, selesaikan tantangan, dan raih posisi terbaik di kelasmu.</p></div>
+      <div class="hero-art"><div class="globe">🌍</div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="float f1">🏆</div><div class="float f2">📚</div><div class="float f3">🧭</div></div>
+    </div>
+    <div class="panel start-panel">
+      <div><span class="eyebrow">MULAI PETUALANGAN</span><h2>Siap menjadi juara IPS?</h2><p class="muted">Masukkan nama dan pilih kelas untuk memulai.</p></div>
+      <form id="startForm" class="start-form">
+        <label>Nama siswa<input id="studentName" maxlength="40" placeholder="Contoh: Ahmad Fauzi" required></label>
+        <label>Kelas<select id="studentClass"><option value="6">Kelas 6</option><option value="7" selected>Kelas 7</option><option value="8">Kelas 8</option><option value="9">Kelas 9</option></select></label>
+        <button class="primary" type="submit">Masuk Arena <span>→</span></button>
+      </form>
+    </div>
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon blue">🧠</div><b>Latihan IPS</b><p>Soal pilihan ganda dan pembahasan.</p></article>
+      <article class="feature"><div class="feature-icon purple">⚡</div><b>Tantangan</b><p>Raih poin dari setiap jawaban benar.</p></article>
+      <article class="feature"><div class="feature-icon gold">🏅</div><b>Peringkat Kelas</b><p>Lihat hasil terbaik di perangkat ini.</p></article>
+    </div>
+    <p class="notice">Catatan: materi dan urutan bab perlu disesuaikan dengan ATP/KOSP sekolah.</p>
+  </section>
+
+  <section id="dashboard" class="screen">
+    <div class="page-head"><div><span class="eyebrow">RUANG BELAJAR</span><h1>Halo, <span id="helloName">Siswa</span>! 👋</h1><p class="muted">Kelas <b id="helloClass">7</b> • Pilih tantanganmu hari ini.</p></div><button class="ghost" id="changePlayer">Ganti pemain</button></div>
+    <div class="stats"><div class="stat"><small>SOAL TERSEDIA</small><b id="totalQuestions">100</b><span>Bank soal kelasmu</span></div><div class="stat"><small>SKOR TERTINGGI</small><b id="myBest">0</b><span>Poin terbaikmu</span></div><div class="stat"><small>SELESAI DIMAINKAN</small><b id="played">0</b><span>Ronde terselesaikan</span></div></div>
+    <div class="section-title"><div><span class="eyebrow">PILIH MODE</span><h2>Arena permainan</h2></div></div>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="adventure"><span class="mode-emoji">🗺️</span><b>Petualangan</b><small>10 soal acak • 10 poin per jawaban benar</small><span class="mode-arrow">Mulai →</span></button>
+      <button class="mode-card" data-mode="sprint"><span class="mode-emoji">⚡</span><b>Tantangan Kilat</b><small>10 soal • berpacu dengan waktu</small><span class="mode-arrow">Mulai →</span></button>
+      <button class="mode-card" data-mode="practice"><span class="mode-emoji">📖</span><b>Latihan Materi</b><small>Belajar soal dan pembahasannya</small><span class="mode-arrow">Mulai →</span></button>
+    </div>
+    <div class="section-title leaderboard-title"><div><span class="eyebrow">KOMPETISI</span><h2>Peringkat kelas <span id="rankClass">7</span></h2></div><span class="pill">Perangkat ini</span></div>
+    <div class="panel"><div id="leaderboard" class="leaderboard"></div><p class="notice">Peringkat saat ini tersimpan di browser/perangkat ini. Agar semua siswa dapat melihat peringkat bersama dari HP masing-masing, website perlu dihubungkan ke database online.</p></div>
+    <div class="teacher-row"><div><b>Area Guru</b><p class="muted">Lihat rekap lokal dan panduan pengelolaan.</p></div><button class="secondary" id="teacherBtn">Buka dashboard guru</button></div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="quiz-head"><button class="ghost" id="quitQuiz">← Keluar</button><span class="pill" id="quizMode">PETUALANGAN</span><span class="score-label">⭐ <b id="quizScore">0</b></span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="quiz-meta"><span id="questionCount">SOAL 1 DARI 10</span><span id="timerLabel"></span></div>
+    <div class="question-panel"><span class="eyebrow" id="topicLabel">MISI IPS</span><h2 id="questionText">Pertanyaan</h2><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden"></div><button id="nextQuestion" class="primary full hidden">Soal berikutnya →</button></div>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="result-card"><div class="trophy">🏆</div><span class="eyebrow">TANTANGAN SELESAI</span><h1 id="resultTitle">Kerja bagus!</h1><p id="resultSubtitle" class="muted"></p><div class="result-score"><b id="finalScore">0</b><span>POIN</span></div><div class="result-stats"><div><b id="correctCount">0</b><small>BENAR</small></div><div><b id="wrongCount">0</b><small>SALAH</small></div><div><b id="accuracy">0%</b><small>AKURASI</small></div></div><button id="playAgain" class="primary full">Main lagi</button><button id="backHome" class="secondary full">Kembali ke beranda</button></div>
+  </section>
+
+  <section id="teacher" class="screen">
+    <div class="page-head"><div><span class="eyebrow">PENGELOLA</span><h1>Dashboard Guru</h1><p class="muted">Pengelola: Guru IPS • SMP Darul Ulum Sumber Kuning</p></div><button class="ghost" id="teacherBack">← Kembali</button></div>
+    <div class="panel"><h2>Rekap hasil pada perangkat ini</h2><p class="muted">Data hanya berasal dari browser yang sedang digunakan.</p><div id="teacherStats" class="teacher-stats"></div><div class="table-wrap"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Ronde</th><th>Skor terbaik</th><th>Terakhir bermain</th></tr></thead><tbody id="teacherRows"></tbody></table></div><button class="secondary" id="exportCsv">Unduh rekap CSV</button></div>
+    <div class="panel teacher-guide"><h2>Pengelolaan soal</h2><p>Bank soal disimpan pada berkas <code>questions.js</code>. Guru atau pengelola website dapat menambah dan menyunting soal melalui berkas tersebut sebelum dipublikasikan.</p><p>Untuk keamanan, halaman ini belum menggunakan akun guru atau server. Jangan memasukkan data pribadi sensitif siswa.</p></div>
+  </section>
+</main>
+<footer><span>© SMP DARUL ULUM SUMBER KUNING</span><span>Petualangan IPS • Semester 1</span></footer>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
